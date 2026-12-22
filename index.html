@@ -67,11 +67,13 @@ const photos=["photo-1586495777744-4413f21062fa","photo-1512496015851-a90fb38ba7
 let cart={};
 let chatOpened=false;
 const $=id=>document.getElementById(id);
+function reopenChat(){openChat()}
 function greetAdvisor(){
   if(chatOpened){$('chatInput').focus();return}
   wave();
   setTimeout(()=>{
     $('chatbox').classList.add('open');
+    $('chatReopen').classList.remove('visible');
     chatOpened=true;
     $('chatInput').focus();
     addMsg('bot','¡Holaaa! 💗 Soy Miriam. ¿Qué te gustaría descubrir hoy? Puedes escribirme y te ayudaré a elegir.');
@@ -79,7 +81,7 @@ function greetAdvisor(){
 }
 function toggleChat(){$('chatbox').classList.remove('open');$('chatReopen').classList.add('visible');chatOpened=false}
 function openChat(message){
-  $('chatbox').classList.add('open');chatOpened=true;
+  $('chatbox').classList.add('open');$('chatReopen').classList.remove('visible');chatOpened=true;
   if(message)setTimeout(()=>handleText(message),120);
   setTimeout(()=>$('chatInput').focus(),150);
 }
