@@ -111,6 +111,23 @@ function addToCart(id){
 }
 function updateCart(){$('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
 function addMsg(who,text){
+  if(who==='bot'&&currentLanguage==='en'){
+    const pairs=[
+      ['¡Holaaa!','Hellooo!'],['Soy Miriam, tu asesora de belleza. ¡Qué alegría tenerte aquí! Puedo ayudarte con maquillaje, cremas y pedidos. ¿Qué te gustaría descubrir?','I’m Miriam, your beauty advisor. I’m so happy you’re here! I can help with makeup, skincare and orders. What would you like to discover?'],
+      ['¡Holaaa! 💗 Soy Miriam. ¿Qué te gustaría descubrir hoy? Puedes escribirme y te ayudaré a elegir.','Hellooo! 💗 I’m Miriam. What would you like to discover today? I’m here to help you choose.'],
+      ['¡Holaaaa! 👋💗 ¡Qué gusto saludarte! Soy Miriam. ¿Buscas maquillaje, cremas o quieres que te recomiende algo?','Hellooo! 👋💗 So lovely to hear from you! I’m Miriam. Are you looking for makeup, skincare or a recommendation?'],
+      ['Estas son nuestras opciones para cuidar tu piel.','Here are our skincare options.'],['Estos son nuestros productos. Elige tu favorito y lo añadimos a tu bolsa.','Here are our products. Choose your favorite and we’ll add it to your bag.'],
+      [' añadido a tu bolsa. ¡Buena elección! 💕 ¿Quieres seguir mirando o preparamos tu pedido?',' added to your bag. Great choice! 💕 Would you like to keep browsing or place your order?'],
+      ['Tu bolsa todavía está vacía. ¡Vamos a elegir algo bonito!','Your bag is still empty. Let’s find something lovely!'],
+      ['Tu bolsa está vacía. Añade algún producto y con gusto preparamos tu pedido.','Your bag is empty. Add a product and I’ll gladly prepare your order.'],
+      ['Solo me faltan tu nombre, contacto y dirección para preparar el pedido.','I just need your name, contact details and address to prepare your order.'],
+      ['¡Claro! 💕 Cuéntame qué buscas: un maquillaje natural, algo para una ocasión especial o productos para hidratar y cuidar tu piel. Así te recomiendo mejor.','Of course! 💕 Tell me what you’re looking for: natural makeup, something for a special occasion, or products to hydrate and care for your skin. I’ll help you choose.'],
+      ['¡A ti, preciosa! 💗 Aquí estaré cuando me necesites.','You’re very welcome! 💗 I’ll be here whenever you need me.'],
+      ['¡Te leo! 💗 Puedo enseñarte maquillaje, cremas, consultar tu bolsa o ayudarte a confirmar un pedido. ¿Qué te apetece?','I’m listening! 💗 I can show you makeup, skincare, check your bag or help you place an order. What would you like?'],
+      ['añadido a tu bolsa','added to your bag'],['¡Pedido recibido, ','Order received, '],['Pago: ','Payment: '],['Entrega: ','Delivery: '],['Gracias por elegirnos. En breve coordinaremos contigo los detalles.','Thank you for choosing us. We’ll contact you shortly to coordinate the details.']
+    ];
+    pairs.forEach(([a,b])=>{text=text.replaceAll(a,b)});
+  }
   const d=document.createElement('div');d.className='msg '+who;d.textContent=text;
   $('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight;
   if(who==='bot')miniMotion('talking');
