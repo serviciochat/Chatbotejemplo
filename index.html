@@ -21,7 +21,7 @@ header{position:sticky;top:0;z-index:10;background:#fffaf8eF;backdrop-filter:blu
 .banner{max-width:1136px;margin:10px auto 55px;padding:30px 36px;border-radius:24px;background:linear-gradient(110deg,#3b2938,#704257);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{font:500 30px Georgia;margin:5px 0}.banner p{color:#ead5df;font-size:13px;margin:0}.banner .cta{background:#fff;color:#573447;margin:0}
 footer{border-top:1px solid #f1dfe5;text-align:center;padding:28px 15px;color:#967f8c;font-size:11px;letter-spacing:.08em}
 .chat-launch{display:none}.mini-face{width:34px;height:34px;background:#fff4f7;border-radius:50%;display:grid;place-items:center;color:#b94477;font-size:19px}
-.chatbox{position:relative;z-index:2;width:min(100%,560px);height:390px;background:#fff;border:1px solid #f0d8e2;border-radius:22px;box-shadow:0 18px 48px #46263b20;display:flex;overflow:hidden;flex-direction:column;margin:0 auto}.chatbox.open{display:flex}@keyframes pop{from{transform:translateY(15px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.advisor{cursor:pointer}.chatbox{display:none;position:relative;z-index:2;width:min(100%,560px);height:390px;background:#fff;border:1px solid #f0d8e2;border-radius:22px;box-shadow:0 18px 48px #46263b20;display:flex;overflow:hidden;flex-direction:column;margin:0 auto}.chatbox.open{display:flex}@keyframes pop{from{transform:translateY(15px) scale(.97);opacity:0}to{transform:none;opacity:1}}
 .chat-head{background:linear-gradient(110deg,#492e42,#9c4b70);color:#fff;padding:14px;display:flex;align-items:center;gap:11px}.chat-avatar{width:45px;height:45px;background:#fce6ee;border-radius:50%;display:grid;place-items:center;overflow:hidden}.chat-avatar svg{width:43px;height:48px}.chat-head strong{display:block;font:17px Georgia}.chat-head small{font-size:10px;color:#f5dce7}.online{width:7px;height:7px;border-radius:50%;background:#8df0bd;display:inline-block;margin-right:4px}.close-chat{margin-left:auto;background:#ffffff20;color:white;border:0;border-radius:50%;width:30px;height:30px;font-size:18px}
 .messages{padding:15px;overflow-y:auto;flex:1;background:linear-gradient(#fffafd,#fff)}.msg{max-width:88%;padding:11px 13px;border-radius:15px;margin:0 0 10px;font-size:12px;line-height:1.55;white-space:pre-wrap}.bot{background:#f8eaf0;color:#57394b;border-bottom-left-radius:4px}.user{background:#a74470;color:#fff;margin-left:auto;border-bottom-right-radius:4px}.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.quick button{background:#fff;border:1px solid #edcbd9;color:#a4406d;border-radius:20px;padding:7px 10px;font-size:10px}.chat-input{display:flex;padding:11px;border-top:1px solid #f2e2e8;gap:8px}.chat-input input{min-width:0;flex:1;border:1px solid #ead6df;border-radius:24px;padding:11px 14px;font-size:12px;outline:none}.chat-input button{border:0;border-radius:50%;width:40px;background:#c44d7d;color:#fff;font-size:17px}
 .product-chat-list{display:grid;gap:9px;margin:8px 0 12px}.chat-product{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #f0dce4;border-radius:12px;padding:7px}.chat-product img{width:68px;height:68px;object-fit:cover;border-radius:9px}.chat-product div{display:grid;gap:4px;min-width:0}.chat-product b{font-size:11px;color:#513348}.chat-product small{font-size:11px;color:#a94470;font-weight:700}.chat-product button{border:0;border-radius:16px;background:#f8e5ed;color:#a13e69;padding:6px 9px;font-size:10px;width:max-content}.checkout{background:#fff8fb;border:1px solid #f1d8e3;border-radius:13px;padding:11px;margin:8px 0}.checkout label{display:block;font-size:10px;color:#765b6b;margin:8px 0 4px}.checkout input,.checkout select{width:100%;padding:9px;border:1px solid #ead5df;border-radius:8px;background:white;font-size:11px}.checkout button{width:100%;margin-top:10px;background:#a94470;color:#fff;border:0;padding:10px;border-radius:20px;font-size:11px;font-weight:700}.checkout .total{font-weight:800;text-align:right;margin-top:10px}
@@ -35,7 +35,7 @@ footer{border-top:1px solid #f1dfe5;text-align:center;padding:28px 15px;color:#9
 <main>
 <section class="hero" id="asesora"><div class="hero-copy"><div class="eyebrow">Tu asistente virtual de belleza</div><h1>Tu belleza,<br><em>tu manera.</em></h1><p>Descubre maquillaje y cuidado para la piel que convierten cada rutina en un pequeño ritual. Nuestra asesora virtual está aquí para ayudarte a elegir.</p><button class="cta" onclick="openChat('Hola, quiero descubrir productos')">Ver productos <span>↗</span></button></div>
 <div class="hero-art"><span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="sparkle s3">✦</span>
-<div class="advisor" id="mainAdvisor"><svg viewBox="0 0 230 330" role="img" aria-label="Asesora virtual de belleza animada">
+<div class="advisor" id="mainAdvisor" role="button" tabindex="0" aria-label="Toca a Miriam para saludar y abrir el chat" onclick="greetAdvisor()"><svg viewBox="0 0 230 330" role="img" aria-label="Asesora virtual de belleza animada">
 <defs><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#ffd9c7"/><stop offset="1" stop-color="#d99583"/></linearGradient><linearGradient id="hair" x2="1" y2="1"><stop stop-color="#3b2034"/><stop offset=".55" stop-color="#75405b"/><stop offset="1" stop-color="#2a1b2b"/></linearGradient><linearGradient id="dress" x2="1" y2="1"><stop stop-color="#f49abb"/><stop offset="1" stop-color="#b84d7b"/></linearGradient></defs>
 <ellipse cx="115" cy="314" rx="70" ry="10" fill="#9f607c" opacity=".18"/>
 <path d="M54 318 Q48 245 72 211 L158 211 Q184 251 176 318Z" fill="url(#dress)"/><path d="M73 215 Q115 237 157 215 L166 246 Q116 267 65 246Z" fill="#f8b4ca"/>
@@ -51,7 +51,7 @@ footer{border-top:1px solid #f1dfe5;text-align:center;padding:28px 15px;color:#9
 <path d="M88 188 Q115 204 143 188 L150 222 Q115 240 79 222Z" fill="#fff1f5"/><circle cx="115" cy="210" r="5" fill="#d8a75b"/>
 <path d="M91 28 Q115 10 144 29" fill="none" stroke="#a96b87" stroke-width="2" opacity=".6"/>
 </svg></div><div class="hero-note">Hola, soy Miriam. ¡Te ayudo a elegir! ♡</div></div><aside class="chatbox" id="chatbox" aria-label="Chat de ventas"><div class="chat-head"><div class="chat-avatar" id="miniAdvisor"><svg viewBox="40 5 155 190"><path d="M67 91 Q48 20 116 20 Q180 20 169 105 L163 160 L64 160Z" fill="#513047"/><ellipse cx="116" cy="82" rx="42" ry="54" fill="#f0bda8"/><path d="M74 77 Q63 17 120 20 Q169 20 164 74 Q132 59 111 43 Q98 70 74 77" fill="#513047"/><path d="M89 77 Q98 71 106 77 M127 77 Q137 71 145 77" fill="none" stroke="#573348" stroke-width="3" stroke-linecap="round"/><ellipse cx="98" cy="88" rx="6" ry="7" fill="#fff"/><ellipse cx="137" cy="88" rx="6" ry="7" fill="#fff"/><circle cx="99" cy="88" r="3.5" fill="#493044"/><circle cx="137" cy="88" r="3.5" fill="#493044"/><path d="M116 91 Q109 104 117 106" fill="none" stroke="#c58a7b" stroke-width="2"/><path d="M103 116 Q116 128 131 116 Q116 137 103 116" fill="#b94e70"/><path d="M81 137 Q57 147 57 185 L172 185 Q171 148 150 137Z" fill="#e987ad"/><path d="M150 142 Q166 137 173 116 L181 95" fill="none" stroke="#f0bda8" stroke-width="12" stroke-linecap="round"/><path d="M181 95 L180 78 M181 95 L191 81 M181 95 L193 89" stroke="#f0bda8" stroke-width="5" stroke-linecap="round"/></svg></div><div><strong>Miriam · Tu asesora</strong><small><span class="online"></span>En línea para ayudarte</small></div><button class="close-chat" onclick="toggleChat()">×</button></div><div class="messages" id="messages"><div class="msg bot">¡Holaaa! 💗 Soy Miriam, tu asesora de belleza. ¡Qué alegría tenerte aquí! Puedo ayudarte con maquillaje, cremas y pedidos. ¿Qué te gustaría descubrir?</div><div class="quick"><button onclick="sendQuick('Ver maquillaje')">💄 Maquillaje</button><button onclick="sendQuick('Ver cremas')">🌸 Cremas</button><button onclick="sendQuick('Ver mi carrito')">Mi carrito</button><button onclick="sendQuick('Quiero hacer un pedido')">Hacer pedido</button></div></div><form class="chat-input" onsubmit="sendMessage(event)"><input id="chatInput" placeholder="Escribe aquí..." autocomplete="off"><button aria-label="Enviar">➤</button></form></aside></section>
-</main><footer>TIENDABEAUTYEJEMPLO · BELLEZA A TU MANERA · CATÁLOGO DEMOSTRATIVO</footer>
+</main><footer>TIENDABEAUTYEJEMPLO · BELLEZA A TU MANERA · TU ASISTENTE VIRTUAL</footer>
 
 <script>
 const products=[
@@ -63,49 +63,102 @@ const products=[
 {id:6,name:"Gloss Crystal Kiss",price:9,kind:"maquillaje"},
 {id:7,name:"Body Cream Silk",price:21,kind:"cremas"},
 {id:8,name:"Daily Skin Cream",price:27,kind:"cremas"}];
-let cart={};let greeted=false;
+const photos=["photo-1586495777744-4413f21062fa","photo-1512496015851-a90fb38ba796","photo-1608248543803-ba4f8c70ae0b","photo-1601049541289-9b1b7bbbfe19","photo-1596462502278-27bfdc403348","photo-1586495777744-4413f21062fa","photo-1611930022073-b7a4ba5fcccd","photo-1598440947619-2c35fc9aa908"];
+let cart={};
+let chatOpened=false;
 const $=id=>document.getElementById(id);
-function toggleChat(){$('chatInput').focus()}
-function openChat(message){if(message)setTimeout(()=>handleText(message),100);$('chatInput').focus()}
-function showProducts(){addMsg('user','Quiero ver los productos');const box=document.createElement('div');box.className='product-chat-list';const photos=['photo-1586495777744-4413f21062fa','photo-1512496015851-a90fb38ba796','photo-1608248543803-ba4f8c70ae0b','photo-1601049541289-9b1b7bbbfe19','photo-1596462502278-27bfdc403348','photo-1586495777744-4413f21062fa','photo-1611930022073-b7a4ba5fcccd','photo-1598440947619-2c35fc9aa908'];products.forEach(p=>{const card=document.createElement('div');card.className='chat-product';const img=document.createElement('img');img.src='https://images.unsplash.com/'+photos[p.id-1]+'?auto=format&fit=crop&w=240&q=75';img.alt=p.name;const info=document.createElement('div');const title=document.createElement('b');title.textContent=p.name;const price=document.createElement('small');price.textContent='cart[id]=(cart[id]||0)+1;updateCart();addMsg('bot',products.find(p=>p.id===id).name+' añadido a tu bolsa. ¡Buena elección! 💕 ¿Quieres seguir mirando o preparamos tu pedido?');$('chatbox').classList.add('open')}
+function greetAdvisor(){
+  if(chatOpened){$('chatInput').focus();return}
+  wave();
+  setTimeout(()=>{
+    $('chatbox').classList.add('open');
+    chatOpened=true;
+    $('chatInput').focus();
+    addMsg('bot','¡Holaaa! 💗 Soy Miriam. ¿Qué te gustaría descubrir hoy? Puedes escribirme y te ayudaré a elegir.');
+  },750);
+}
+function toggleChat(){$('chatbox').classList.remove('open');chatOpened=false}
+function openChat(message){
+  $('chatbox').classList.add('open');chatOpened=true;
+  if(message)setTimeout(()=>handleText(message),120);
+  setTimeout(()=>$('chatInput').focus(),150);
+}
+function showProducts(kind){
+  openChat();
+  const list=kind?products.filter(p=>p.kind===kind):products;
+  const box=document.createElement('div');box.className='product-chat-list';
+  list.forEach(p=>{
+    const card=document.createElement('div');card.className='chat-product';
+    const img=document.createElement('img');img.src='https://images.unsplash.com/'+photos[p.id-1]+'?auto=format&fit=crop&w=240&q=75';img.alt=p.name;
+    const info=document.createElement('div');
+    const title=document.createElement('b');title.textContent=p.name;
+    const price=document.createElement('small');price.textContent='$'+p.price;
+    const btn=document.createElement('button');btn.textContent='Añadir a mi bolsa';btn.onclick=()=>addToCart(p.id);
+    info.append(title,price,btn);card.append(img,info);box.append(card);
+  });
+  $('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;
+  addMsg('bot',kind==='cremas'?'Estas son nuestras opciones para cuidar tu piel. 💗':'Estos son nuestros productos. Elige tu favorito y lo añadimos a tu bolsa. 💗');
+}
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;updateCart();
+  addMsg('bot',products.find(p=>p.id===id).name+' añadido a tu bolsa. ¡Buena elección! 💕 ¿Quieres seguir mirando o preparamos tu pedido?');
+}
 function updateCart(){$('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
-function addMsg(who,text){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight;if(who==='bot')miniMotion('talking')}
+function addMsg(who,text){
+  const d=document.createElement('div');d.className='msg '+who;d.textContent=text;
+  $('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight;
+  if(who==='bot')miniMotion('talking');
+}
 function sendQuick(t){handleText(t)}
 function sendMessage(e){e.preventDefault();const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';handleText(v)}
-function cartSummary(){const items=products.filter(p=>cart[p.id]).map(p=>({p,q:cart[p.id]}));if(!items.length)return 'Tu bolsa todavía está vacía. ¡Vamos a elegir algo bonito!';let total=0;let s='Tu bolsa:\n';items.forEach(({p,q})=>{s+='• '+p.name+' × '+q+' — $'+(p.price*q)+'\n';total+=p.price*q});return s+'Total: $'+total}
-function orderForm(){const items=products.filter(p=>cart[p.id]);if(!items.length){addMsg('bot','Tu bolsa está vacía. Añade algún producto y con gusto preparamos tu pedido.');return}let total=items.reduce((s,p)=>s+p.price*cart[p.id],0);const box=document.createElement('div');box.className='checkout';box.innerHTML='<b>Completa tu pedido 💗</b><div style="font-size:11px;margin-top:7px">'+items.map(p=>p.name+' × '+cart[p.id]).join('<br>')+'</div><div class="total">Total: $'+total+'</div><label>Tu nombre</label><input id="buyerName" placeholder="Nombre y apellido"><label>Contacto (teléfono o WhatsApp)</label><input id="buyerPhone" placeholder="Tu número de contacto"><label>Dirección de entrega</label><input id="buyerAddress" placeholder="Ciudad y dirección"><label>Método de pago</label><select id="buyerPay"><option>Efectivo al recibir</option><option>Transferencia bancaria</option><option>Pago Móvil</option></select><button onclick="confirmOrder()">Confirmar pedido</button>';$('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight}
-function confirmOrder(){const name=$('buyerName').value.trim(),phone=$('buyerPhone').value.trim(),address=$('buyerAddress').value.trim(),pay=$('buyerPay').value;if(!name||!phone||!address){addMsg('bot','Solo me faltan tu nombre, contacto y dirección para preparar el pedido. 💕');return}const total=products.reduce((s,p)=>s+(cart[p.id]||0)*p.price,0);const order=products.filter(p=>cart[p.id]).map(p=>p.name+' × '+cart[p.id]).join(', ');addMsg('user','Confirmo mi pedido.');addMsg('bot','¡Pedido recibido, '+name+'! 🎉\n'+order+'\nTotal: $'+total+'\nPago: '+pay+'\nEntrega: '+address+'\n\nGracias por elegirnos. En breve coordinaremos contigo los detalles.');cart={};updateCart();dance();$('messages').scrollTop=$('messages').scrollHeight}
-function miniMotion(kind){const m=$('miniAdvisor');if(!m)return;m.classList.remove('talking','waving','dancing');void m.offsetWidth;m.classList.add(kind);setTimeout(()=>m.classList.remove(kind),3200)}
-function dance(){const a=$('mainAdvisor');a.classList.remove('waving');a.classList.add('dancing');miniMotion('dancing');setTimeout(()=>a.classList.remove('dancing'),4000)}
-function wave(){const a=$('mainAdvisor');a.classList.remove('dancing');a.classList.add('waving');miniMotion('waving');setTimeout(()=>a.classList.remove('waving'),3200)}
-function handleText(raw){const t=raw.toLowerCase();addMsg('user',raw);if(/producto|productos|catálogo|catalogo/.test(t)){showProducts();return}if(/hola|buenas|buenos días|buenas tardes|hey/.test(t)){wave();addMsg('bot','¡Holaaaa! 👋💗 ¡Qué gusto saludarte! Soy Miriam. ¿Buscas maquillaje, cremas o quieres que te recomiende algo?');return}
-if(/carrito|bolsa/.test(t)){addMsg('bot',cartSummary());return}
-if(/pedido|comprar|pagar|confirmar/.test(t)){orderForm();return}
-if(/crema|piel|serum|sérum|hidrat/.test(t)){addMsg('bot','Para cuidado de la piel tenemos estas opciones:\n• Crema Aqua Soft — $18\n• Sérum Glow Drops — $29\n• Body Cream Silk — $21\n• Daily Skin Cream — $27\nPuedes pulsar “Añadir +” en el catálogo. ¿Quieres que te ayude a elegir?');return}
-if(/maquill|labial|gloss|ojos|paleta|brocha/.test(t)){addMsg('bot','¡Vamos con maquillaje! 💄\n• Labial Velvet Rose — $12\n• Paleta Nude Glow — $24\n• Set de Brochas Soft — $16\n• Gloss Crystal Kiss — $9\nPuedes añadir tus favoritos desde las tarjetas del catálogo.');return}
-if(/recom|ayuda|elegir|consejo/.test(t)){addMsg('bot','¡Claro! 💕 Cuéntame qué buscas: un maquillaje natural, algo para una ocasión especial o productos para hidratar y cuidar tu piel. Así te recomiendo mejor.');return}
-if(/gracias/.test(t)){addMsg('bot','¡A ti, preciosa! 💗 Aquí estaré cuando me necesites.');return}
-addMsg('bot','¡Te leo! 💗 Puedo enseñarte maquillaje, cremas, consultar tu bolsa o ayudarte a confirmar un pedido. ¿Qué te apetece?')}
-</script>
-</body></html>+p.price;const btn=document.createElement('button');btn.textContent='Añadir a mi bolsa';btn.onclick=()=>addToCart(p.id);info.append(title,price,btn);card.append(img,info);box.append(card)});$('messages').append(box);$('messages').scrollTop=$('messages').scrollHeight;addMsg('bot','Estos son nuestros productos. Elige tu favorito y lo añadimos a tu bolsa. 💗')}
-function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();addMsg('bot',products.find(p=>p.id===id).name+' añadido a tu bolsa. ¡Buena elección! 💕 ¿Quieres seguir mirando o preparamos tu pedido?');$('chatbox').classList.add('open')}
-function updateCart(){$('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
-function addMsg(who,text){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight;if(who==='bot')miniMotion('talking')}
-function sendQuick(t){handleText(t)}
-function sendMessage(e){e.preventDefault();const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';handleText(v)}
-function cartSummary(){const items=products.filter(p=>cart[p.id]).map(p=>({p,q:cart[p.id]}));if(!items.length)return 'Tu bolsa todavía está vacía. ¡Vamos a elegir algo bonito!';let total=0;let s='Tu bolsa:\n';items.forEach(({p,q})=>{s+='• '+p.name+' × '+q+' — $'+(p.price*q)+'\n';total+=p.price*q});return s+'Total: $'+total}
-function orderForm(){const items=products.filter(p=>cart[p.id]);if(!items.length){addMsg('bot','Tu bolsa está vacía. Añade algún producto y con gusto preparamos tu pedido.');return}let total=items.reduce((s,p)=>s+p.price*cart[p.id],0);const box=document.createElement('div');box.className='checkout';box.innerHTML='<b>Completa tu pedido 💗</b><div style="font-size:11px;margin-top:7px">'+items.map(p=>p.name+' × '+cart[p.id]).join('<br>')+'</div><div class="total">Total: $'+total+'</div><label>Tu nombre</label><input id="buyerName" placeholder="Nombre y apellido"><label>Contacto (teléfono o WhatsApp)</label><input id="buyerPhone" placeholder="Tu número de contacto"><label>Dirección de entrega</label><input id="buyerAddress" placeholder="Ciudad y dirección"><label>Método de pago</label><select id="buyerPay"><option>Efectivo al recibir</option><option>Transferencia bancaria</option><option>Pago Móvil</option></select><button onclick="confirmOrder()">Confirmar pedido</button>';$('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight}
-function confirmOrder(){const name=$('buyerName').value.trim(),phone=$('buyerPhone').value.trim(),address=$('buyerAddress').value.trim(),pay=$('buyerPay').value;if(!name||!phone||!address){addMsg('bot','Solo me faltan tu nombre, contacto y dirección para preparar el pedido. 💕');return}const total=products.reduce((s,p)=>s+(cart[p.id]||0)*p.price,0);const order=products.filter(p=>cart[p.id]).map(p=>p.name+' × '+cart[p.id]).join(', ');addMsg('user','Confirmo mi pedido.');addMsg('bot','¡Pedido recibido, '+name+'! 🎉\n'+order+'\nTotal: $'+total+'\nPago: '+pay+'\nEntrega: '+address+'\n\nGracias por elegirnos. En breve coordinaremos contigo los detalles.');cart={};updateCart();dance();$('messages').scrollTop=$('messages').scrollHeight}
-function miniMotion(kind){const m=$('miniAdvisor');if(!m)return;m.classList.remove('talking','waving','dancing');void m.offsetWidth;m.classList.add(kind);setTimeout(()=>m.classList.remove(kind),3200)}
-function dance(){const a=$('mainAdvisor');a.classList.remove('waving');a.classList.add('dancing');miniMotion('dancing');setTimeout(()=>a.classList.remove('dancing'),4000)}
-function wave(){const a=$('mainAdvisor');a.classList.remove('dancing');a.classList.add('waving');miniMotion('waving');setTimeout(()=>a.classList.remove('waving'),3200)}
-function handleText(raw){const t=raw.toLowerCase();addMsg('user',raw);if(/hola|buenas|buenos días|buenas tardes|hey/.test(t)){wave();addMsg('bot','¡Holaaaa! 👋💗 ¡Qué gusto saludarte! Soy Miriam. ¿Buscas maquillaje, cremas o quieres que te recomiende algo?');return}
-if(/carrito|bolsa/.test(t)){addMsg('bot',cartSummary());return}
-if(/pedido|comprar|pagar|confirmar/.test(t)){orderForm();return}
-if(/crema|piel|serum|sérum|hidrat/.test(t)){addMsg('bot','Para cuidado de la piel tenemos estas opciones:\n• Crema Aqua Soft — $18\n• Sérum Glow Drops — $29\n• Body Cream Silk — $21\n• Daily Skin Cream — $27\nPuedes pulsar “Añadir +” en el catálogo. ¿Quieres que te ayude a elegir?');return}
-if(/maquill|labial|gloss|ojos|paleta|brocha/.test(t)){addMsg('bot','¡Vamos con maquillaje! 💄\n• Labial Velvet Rose — $12\n• Paleta Nude Glow — $24\n• Set de Brochas Soft — $16\n• Gloss Crystal Kiss — $9\nPuedes añadir tus favoritos desde las tarjetas del catálogo.');return}
-if(/recom|ayuda|elegir|consejo/.test(t)){addMsg('bot','¡Claro! 💕 Cuéntame qué buscas: un maquillaje natural, algo para una ocasión especial o productos para hidratar y cuidar tu piel. Así te recomiendo mejor.');return}
-if(/gracias/.test(t)){addMsg('bot','¡A ti, preciosa! 💗 Aquí estaré cuando me necesites.');return}
-addMsg('bot','¡Te leo! 💗 Puedo enseñarte maquillaje, cremas, consultar tu bolsa o ayudarte a confirmar un pedido. ¿Qué te apetece?')}
+function cartSummary(){
+  const items=products.filter(p=>cart[p.id]).map(p=>({p,q:cart[p.id]}));
+  if(!items.length)return 'Tu bolsa todavía está vacía. ¡Vamos a elegir algo bonito!';
+  let total=0;let s='Tu bolsa:\n';
+  items.forEach(({p,q})=>{s+='• '+p.name+' × '+q+' — $'+(p.price*q)+'\n';total+=p.price*q});
+  return s+'Total: $'+total;
+}
+function orderForm(){
+  const items=products.filter(p=>cart[p.id]);
+  if(!items.length){addMsg('bot','Tu bolsa está vacía. Añade algún producto y con gusto preparamos tu pedido.');return}
+  const total=items.reduce((s,p)=>s+p.price*cart[p.id],0);
+  const box=document.createElement('div');box.className='checkout';
+  box.innerHTML='<b>Completa tu pedido 💗</b><div style="font-size:11px;margin-top:7px">'+items.map(p=>p.name+' × '+cart[p.id]).join('<br>')+'</div><div class="total">Total: $'+total+'</div><label>Tu nombre</label><input id="buyerName" placeholder="Nombre y apellido"><label>Contacto (teléfono o WhatsApp)</label><input id="buyerPhone" placeholder="Tu número de contacto"><label>Dirección de entrega</label><input id="buyerAddress" placeholder="Ciudad y dirección"><label>Método de pago</label><select id="buyerPay"><option>Efectivo al recibir</option><option>Transferencia bancaria</option><option>Pago Móvil</option></select><button onclick="confirmOrder()">Confirmar pedido</button>';
+  $('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;
+}
+function confirmOrder(){
+  const name=$('buyerName').value.trim(),phone=$('buyerPhone').value.trim(),address=$('buyerAddress').value.trim(),pay=$('buyerPay').value;
+  if(!name||!phone||!address){addMsg('bot','Solo me faltan tu nombre, contacto y dirección para preparar el pedido. 💕');return}
+  const total=products.reduce((s,p)=>s+(cart[p.id]||0)*p.price,0);
+  const order=products.filter(p=>cart[p.id]).map(p=>p.name+' × '+cart[p.id]).join(', ');
+  addMsg('user','Confirmo mi pedido.');
+  addMsg('bot','¡Pedido recibido, '+name+'! 🎉\n'+order+'\nTotal: $'+total+'\nPago: '+pay+'\nEntrega: '+address+'\n\nGracias por elegirnos. En breve coordinaremos contigo los detalles.');
+  cart={};updateCart();dance();
+}
+function miniMotion(kind){
+  const m=$('miniAdvisor');if(!m)return;
+  m.classList.remove('talking','waving','dancing');void m.offsetWidth;m.classList.add(kind);
+  setTimeout(()=>m.classList.remove(kind),3200);
+}
+function dance(){
+  const a=$('mainAdvisor');a.classList.remove('waving');a.classList.add('dancing');
+  miniMotion('dancing');setTimeout(()=>a.classList.remove('dancing'),4000);
+}
+function wave(){
+  const a=$('mainAdvisor');a.classList.remove('dancing');a.classList.add('waving');
+  miniMotion('waving');setTimeout(()=>a.classList.remove('waving'),3200);
+}
+function handleText(raw){
+  const t=raw.toLowerCase();addMsg('user',raw);
+  if(/producto|productos|catálogo|catalogo/.test(t)){showProducts();return}
+  if(/hola|buenas|buenos días|buenas tardes|hey/.test(t)){wave();addMsg('bot','¡Holaaaa! 👋💗 ¡Qué gusto saludarte! Soy Miriam. ¿Buscas maquillaje, cremas o quieres que te recomiende algo?');return}
+  if(/carrito|bolsa/.test(t)){addMsg('bot',cartSummary());return}
+  if(/pedido|comprar|pagar|confirmar/.test(t)){orderForm();return}
+  if(/crema|piel|serum|sérum|hidrat/.test(t)){showProducts('cremas');return}
+  if(/maquill|labial|gloss|ojos|paleta|brocha/.test(t)){showProducts('maquillaje');return}
+  if(/recom|ayuda|elegir|consejo/.test(t)){addMsg('bot','¡Claro! 💕 Cuéntame qué buscas: un maquillaje natural, algo para una ocasión especial o productos para hidratar y cuidar tu piel. Así te recomiendo mejor.');return}
+  if(/gracias/.test(t)){addMsg('bot','¡A ti, preciosa! 💗 Aquí estaré cuando me necesites.');return}
+  addMsg('bot','¡Te leo! 💗 Puedo enseñarte maquillaje, cremas, consultar tu bolsa o ayudarte a confirmar un pedido. ¿Qué te apetece?');
+}
 </script>
 </body></html>
