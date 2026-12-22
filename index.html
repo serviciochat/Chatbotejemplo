@@ -99,7 +99,7 @@ function showProducts(kind){
     const info=document.createElement('div');
     const title=document.createElement('b');title.textContent=p.name;
     const price=document.createElement('small');price.textContent='$'+p.price;
-    const btn=document.createElement('button');btn.textContent='Añadir a mi bolsa';btn.onclick=()=>addToCart(p.id);
+    const btn=document.createElement('button');btn.textContent=currentLanguage==='en'?'Add to my bag':'Añadir a mi bolsa';btn.onclick=()=>addToCart(p.id);
     info.append(title,price,btn);card.append(img,info);box.append(card);
   });
   $('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;
