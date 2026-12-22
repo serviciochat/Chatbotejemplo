@@ -143,88 +143,18 @@ function cartSummary(){
 }
 function orderForm(){
   const items=products.filter(p=>cart[p.id]);
-  if(!items.length){addMsg('bot','Tu bolsa está vacía. Añade algún producto y con gusto preparamos tu pedido.');return}
-  const total=items.reduce((s,p)=>s+p.price*cart[p.id],0);
+  if(!items.length){addMsg('bot',currentLanguage==='en'?'Your bag is empty. Add a product and I’ll gladly prepare your order.':'Tu bolsa está vacía. Añade algún producto y con gusto preparamos tu pedido.');return}
+  const total=items.reduce((sum,p)=>sum+p.price*cart[p.id],0);
   const box=document.createElement('div');box.className='checkout';
-  const en=currentLanguage==='en';box.innerHTML='<b>'+(en?'Complete your order 💗':'Completa tu pedido 💗')+'</b><div style="font-size:11px;margin-top:7px">'+items.map(p=>p.name+' × '+cart[p.id]).join('<br>')+'</div><div class="total">'+(en?'Total: 
-  $('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;
-}
-function confirmOrder(){
-  const name=$('buyerName').value.trim(),phone=$('buyerPhone').value.trim(),address=$('buyerAddress').value.trim(),pay=$('buyerPay').value;
-  if(!name||!phone||!address){addMsg('bot','Solo me faltan tu nombre, contacto y dirección para preparar el pedido. 💕');return}
-  const total=products.reduce((s,p)=>s+(cart[p.id]||0)*p.price,0);
-  const order=products.filter(p=>cart[p.id]).map(p=>p.name+' × '+cart[p.id]).join(', ');
-  addMsg('user','Confirmo mi pedido.');
-  addMsg('bot','¡Pedido recibido, '+name+'! 🎉\n'+order+'\nTotal: $'+total+'\nPago: '+pay+'\nEntrega: '+address+'\n\nGracias por elegirnos. En breve coordinaremos contigo los detalles.');
-  cart={};updateCart();dance();
-}
-function miniMotion(kind){
-  const m=$('miniAdvisor');if(!m)return;
-  m.classList.remove('talking','waving','dancing');void m.offsetWidth;m.classList.add(kind);
-  setTimeout(()=>m.classList.remove(kind),3200);
-}
-function dance(){
-  const a=$('mainAdvisor');a.classList.remove('waving');a.classList.add('dancing');
-  miniMotion('dancing');setTimeout(()=>a.classList.remove('dancing'),4000);
-}
-function wave(){
-  const a=$('mainAdvisor');a.classList.remove('dancing');a.classList.add('waving');
-  miniMotion('waving');setTimeout(()=>a.classList.remove('waving'),3200);
-}
-function handleText(raw){
-  const t=raw.toLowerCase();addMsg('user',raw);
-  if(/producto|productos|catálogo|catalogo/.test(t)){showProducts();return}
-  if(/hola|buenas|buenos días|buenas tardes|hey/.test(t)){wave();addMsg('bot','¡Holaaaa! 👋💗 ¡Qué gusto saludarte! Soy Miriam. ¿Buscas maquillaje, cremas o quieres que te recomiende algo?');return}
-  if(/carrito|bolsa/.test(t)){addMsg('bot',cartSummary());return}
-  if(/pedido|comprar|pagar|confirmar/.test(t)){orderForm();return}
-  if(/crema|piel|serum|sérum|hidrat/.test(t)){showProducts('cremas');return}
-  if(/maquill|labial|gloss|ojos|paleta|brocha/.test(t)){showProducts('maquillaje');return}
-  if(/recom|ayuda|elegir|consejo/.test(t)){addMsg('bot','¡Claro! 💕 Cuéntame qué buscas: un maquillaje natural, algo para una ocasión especial o productos para hidratar y cuidar tu piel. Así te recomiendo mejor.');return}
-  if(/gracias/.test(t)){addMsg('bot','¡A ti, preciosa! 💗 Aquí estaré cuando me necesites.');return}
-  addMsg('bot','¡Te leo! 💗 Puedo enseñarte maquillaje, cremas, consultar tu bolsa o ayudarte a confirmar un pedido. ¿Qué te apetece?');
-}
-setLanguage(0);
-</script>
-</body></html>:'Total: 
-  $('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;
-}
-function confirmOrder(){
-  const name=$('buyerName').value.trim(),phone=$('buyerPhone').value.trim(),address=$('buyerAddress').value.trim(),pay=$('buyerPay').value;
-  if(!name||!phone||!address){addMsg('bot','Solo me faltan tu nombre, contacto y dirección para preparar el pedido. 💕');return}
-  const total=products.reduce((s,p)=>s+(cart[p.id]||0)*p.price,0);
-  const order=products.filter(p=>cart[p.id]).map(p=>p.name+' × '+cart[p.id]).join(', ');
-  addMsg('user','Confirmo mi pedido.');
-  addMsg('bot','¡Pedido recibido, '+name+'! 🎉\n'+order+'\nTotal: $'+total+'\nPago: '+pay+'\nEntrega: '+address+'\n\nGracias por elegirnos. En breve coordinaremos contigo los detalles.');
-  cart={};updateCart();dance();
-}
-function miniMotion(kind){
-  const m=$('miniAdvisor');if(!m)return;
-  m.classList.remove('talking','waving','dancing');void m.offsetWidth;m.classList.add(kind);
-  setTimeout(()=>m.classList.remove(kind),3200);
-}
-function dance(){
-  const a=$('mainAdvisor');a.classList.remove('waving');a.classList.add('dancing');
-  miniMotion('dancing');setTimeout(()=>a.classList.remove('dancing'),4000);
-}
-function wave(){
-  const a=$('mainAdvisor');a.classList.remove('dancing');a.classList.add('waving');
-  miniMotion('waving');setTimeout(()=>a.classList.remove('waving'),3200);
-}
-function handleText(raw){
-  const t=raw.toLowerCase();addMsg('user',raw);
-  if(/producto|productos|catálogo|catalogo/.test(t)){showProducts();return}
-  if(/hola|buenas|buenos días|buenas tardes|hey/.test(t)){wave();addMsg('bot','¡Holaaaa! 👋💗 ¡Qué gusto saludarte! Soy Miriam. ¿Buscas maquillaje, cremas o quieres que te recomiende algo?');return}
-  if(/carrito|bolsa/.test(t)){addMsg('bot',cartSummary());return}
-  if(/pedido|comprar|pagar|confirmar/.test(t)){orderForm();return}
-  if(/crema|piel|serum|sérum|hidrat/.test(t)){showProducts('cremas');return}
-  if(/maquill|labial|gloss|ojos|paleta|brocha/.test(t)){showProducts('maquillaje');return}
-  if(/recom|ayuda|elegir|consejo/.test(t)){addMsg('bot','¡Claro! 💕 Cuéntame qué buscas: un maquillaje natural, algo para una ocasión especial o productos para hidratar y cuidar tu piel. Así te recomiendo mejor.');return}
-  if(/gracias/.test(t)){addMsg('bot','¡A ti, preciosa! 💗 Aquí estaré cuando me necesites.');return}
-  addMsg('bot','¡Te leo! 💗 Puedo enseñarte maquillaje, cremas, consultar tu bolsa o ayudarte a confirmar un pedido. ¿Qué te apetece?');
-}
-setLanguage(0);
-</script>
-</body></html>)+total+'</div><label>'+(en?'Your name':'Tu nombre')+'</label><input id="buyerName" placeholder="'+(en?'Full name':'Nombre y apellido')+'"><label>'+(en?'Contact (phone or WhatsApp)':'Contacto (teléfono o WhatsApp)')+'</label><input id="buyerPhone" placeholder="'+(en?'Your contact number':'Tu número de contacto')+'"><label>'+(en?'Delivery address':'Dirección de entrega')+'</label><input id="buyerAddress" placeholder="'+(en?'City and address':'Ciudad y dirección')+'"><label>'+(en?'Payment method':'Método de pago')+'</label><select id="buyerPay"><option>'+(en?'Cash on delivery':'Efectivo al recibir')+'</option><option>'+(en?'Bank transfer':'Transferencia bancaria')+'</option><option>'+(en?'Mobile Payment':'Pago Móvil')+'</option></select><button onclick="confirmOrder()">'+(en?'Confirm order':'Confirmar pedido')+'</button>';
+  const en=currentLanguage==='en';
+  box.innerHTML='<b>'+(en?'Complete your order 💗':'Completa tu pedido 💗')+'</b>'+
+    '<div style="font-size:11px;margin-top:7px">'+items.map(p=>p.name+' × '+cart[p.id]).join('<br>')+'</div>'+
+    '<div class="total">Total: $'+total+'</div>'+
+    '<label>'+(en?'Your name':'Tu nombre')+'</label><input id="buyerName" placeholder="'+(en?'Full name':'Nombre y apellido')+'">'+
+    '<label>'+(en?'Contact (phone or WhatsApp)':'Contacto (teléfono o WhatsApp)')+'</label><input id="buyerPhone" placeholder="'+(en?'Your contact number':'Tu número de contacto')+'">'+
+    '<label>'+(en?'Delivery address':'Dirección de entrega')+'</label><input id="buyerAddress" placeholder="'+(en?'City and address':'Ciudad y dirección')+'">'+
+    '<label>'+(en?'Payment method':'Método de pago')+'</label><select id="buyerPay"><option>'+(en?'Cash on delivery':'Efectivo al recibir')+'</option><option>'+(en?'Bank transfer':'Transferencia bancaria')+'</option><option>'+(en?'Mobile Payment':'Pago Móvil')+'</option></select>'+
+    '<button onclick="confirmOrder()">'+(en?'Confirm order':'Confirmar pedido')+'</button>';
   $('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;
 }
 function confirmOrder(){
